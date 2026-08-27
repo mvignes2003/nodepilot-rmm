@@ -21,24 +21,25 @@ class MachineRolesAndPermissionsSeeder extends Seeder
             'machine_edit',
             'machine_delete',
             'machine_control', // For Wake, Restart, Shutdown
+            'download agent',
         ];
 
         foreach ($permissions as $permission) {
             Permission::firstOrCreate(['name' => $permission]);
         }
 
-        // User Role
+        // Machine User (Machines only)
         $userRole = Role::firstOrCreate(['name' => 'Machine User']);
-        $userRole->givePermissionTo([
+        $userRole->syncPermissions([
             'machine_viewAny',
             'machine_view',
             'machine_create',
             'download agent',
         ]);
 
-        // Manager Role
+        // Machine Manager (Machines only)
         $managerRole = Role::firstOrCreate(['name' => 'Machine Manager']);
-        $managerRole->givePermissionTo([
+        $managerRole->syncPermissions([
             'machine_viewAny',
             'machine_view',
             'machine_create',
@@ -46,9 +47,8 @@ class MachineRolesAndPermissionsSeeder extends Seeder
             'download agent',
         ]);
 
-        // Admin Role
+        // Machine Admin (Machines only)
         $adminRole = Role::firstOrCreate(['name' => 'Machine Admin']);
-        $adminRole->givePermissionTo($permissions); // All machine permissions
-        $adminRole->givePermissionTo('download agent');
+        $adminRole->syncPermissions($permissions); // Machine permissions only
     }
 }

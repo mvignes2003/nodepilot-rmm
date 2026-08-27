@@ -5,29 +5,38 @@
 
     <div class="row">
         <div class="col-12">
-            <div class="d-flex align-items-center mb-4">
-                <div class="bg-white px-3 py-2 rounded-pill shadow-sm d-inline-flex align-items-center" style="font-size: 0.85rem; font-weight: 600; color: #475569;">
+            <div class="d-flex align-items-center mb-3">
+                <div class="bg-body border px-3 py-2 rounded-pill shadow-sm d-inline-flex align-items-center text-truncate" style="font-size: 0.85rem; font-weight: 600; color: #475569;">
                     <i class="bi bi-house-door-fill text-primary me-2"></i>
                     <i class="bi bi-chevron-right text-secondary mx-2" style="font-size: 10px;"></i>
-                    Users Management
+                    <span>Manage</span>
+                    <i class="bi bi-chevron-right text-secondary mx-2" style="font-size: 10px;"></i>
+                    <span class="text-primary">Users</span>
                 </div>
             </div>
             
             <div class="white-card">
-                <div class="d-flex justify-content-between align-items-center mb-4">
-                    <h5 class="mb-0 fw-bold">All Users</h5>
-                    <div>
-                        <div class="btn-group me-2">
-                            <button type="button" class="btn btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-                                <i class="bi bi-download me-1"></i> Export
-                            </button>
-                            <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" href="{{ route('users.index', ['action' => 'export_csv']) }}">CSV</a></li>
-                                <li><a class="dropdown-item" href="{{ route('users.index', ['action' => 'export_excel']) }}">Excel</a></li>
-                                <li><a class="dropdown-item" href="{{ route('users.index', ['action' => 'export_pdf']) }}">PDF</a></li>
-                            </ul>
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 mb-4">
+                    <div class="w-100 w-md-auto text-center text-md-start">
+                        <h5 class="mb-0 fw-bold">All Users</h5>
+                    </div>
+
+                    <div class="d-flex justify-content-center">
+                        <div class="btn-group shadow-sm" style="border-radius: 8px; overflow: hidden;">
+                            <a href="{{ route('users.index', ['action' => 'export_csv']) }}" class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center px-3" title="Export as CSV">
+                                <i class="bi bi-filetype-csv text-primary me-1 fs-6"></i> CSV
+                            </a>
+                            <a href="{{ route('users.index', ['action' => 'export_excel']) }}" class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center px-3" title="Export as Excel">
+                                <i class="bi bi-file-earmark-excel text-success me-1 fs-6"></i> Excel
+                            </a>
+                            <a href="{{ route('users.index', ['action' => 'export_pdf']) }}" class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center px-3" title="Export as PDF">
+                                <i class="bi bi-file-earmark-pdf text-danger me-1 fs-6"></i> PDF
+                            </a>
                         </div>
-                        <a href="{{ route('users.create') }}" class="btn btn-primary">
+                    </div>
+
+                    <div class="d-flex justify-content-center justify-content-md-end align-items-center gap-2 w-100 w-md-auto">
+                        <a href="{{ route('users.create') }}" class="btn btn-primary btn-sm d-inline-flex align-items-center">
                             <i class="bi bi-plus-circle me-1"></i> Add User
                         </a>
                     </div>
@@ -46,25 +55,23 @@
                     </div>
                 @endif
 
-                <div class="table-responsive">
-                    <table class="table table-custom table-hover w-100" id="usersTable">
-                        <thead>
-                            <tr>
-                                <th style="width: 40px;">
-                                    <div class="form-check">
-                                        <input class="form-check-input" type="checkbox" id="selectAll">
-                                    </div>
-                                </th>
-                                <th>ID</th>
-                                <th>Name</th>
-                                <th>Email</th>
-                                <th>Role</th>
-                                <th>Joined Date</th>
-                                <th class="text-end">Actions</th>
-                            </tr>
-                        </thead>
-                    </table>
-                </div>
+                <table class="table table-custom table-hover w-100" id="usersTable">
+                    <thead>
+                        <tr>
+                            <th style="width: 40px;">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="selectAll">
+                                </div>
+                            </th>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Joined Date</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                </table>
             </div>
         </div>
     </div>
@@ -139,9 +146,9 @@
                     search: "_INPUT_",
                     searchPlaceholder: "Search users..."
                 },
-                dom: "<'row mb-3'<'col-sm-12 col-md-6'l><'col-sm-12 col-md-6 d-flex justify-content-end'f>>" +
-                     "<'row'<'col-sm-12'tr>>" +
-                     "<'row mt-3'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7 d-flex justify-content-end'p>>"
+                dom: "<'row mb-3 align-items-center'<'col-12 col-md-6 mb-2 mb-md-0'l><'col-12 col-md-6 d-flex justify-content-md-end'f>>" +
+                     "<'table-responsive my-2'tr>" +
+                     "<'row mt-3 align-items-center'<'col-12 col-md-5 mb-2 mb-md-0 text-center text-md-start'i><'col-12 col-md-7 d-flex justify-content-center justify-content-md-end'p>>"
             });
 
             // Select All logic
@@ -150,23 +157,4 @@
             });
         });
     </script>
-    
-    <style>
-        .dataTables_wrapper .dataTables_paginate .paginate_button {
-            padding: 0 !important;
-            margin-left: 0 !important;
-            border: none !important;
-        }
-        div.dataTables_wrapper div.dataTables_filter input {
-            border-radius: 20px;
-            padding: 0.375rem 1rem;
-            border: 1px solid var(--bs-border-color);
-            background-color: var(--bs-body-bg);
-            color: var(--bs-body-color);
-        }
-        html[data-bs-theme="dark"] div.dataTables_wrapper div.dataTables_filter input {
-            border-color: #334155;
-            background-color: #0f172a;
-        }
-    </style>
 </x-app-layout>

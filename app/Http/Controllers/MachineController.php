@@ -27,6 +27,28 @@ class MachineController extends Controller implements HasMiddleware
     {
         $query = Machine::query();
 
+        // Export column map
+        $exportColumns = [
+            'id' => 'ID',
+            'machine_name' => 'Machine Name',
+            'mac_address' => 'MAC Address',
+            'ip_address' => 'IP Address',
+            'subnet_mask' => 'Subnet Mask',
+            'broadcast_address' => 'Broadcast Address',
+            'status' => 'Status',
+        ];
+
+        // Server-Side Export requests
+        if ($request->input('action') === 'export_csv') {
+            return $this->exportToCsv($request, $query, $exportColumns, 'machines_export.csv');
+        }
+        if ($request->input('action') === 'export_excel') {
+            return $this->exportToExcel($request, $query, $exportColumns, null, 'machines_export.xlsx');
+        }
+        if ($request->input('action') === 'export_pdf') {
+            return $this->exportToPdf($request, $query, $exportColumns, 'machines_export.pdf');
+        }
+
         if ($request->ajax() && $request->has('draw')) {
             return $this->dataTableResponse($request, $query, [
                 1 => 'machine_name',
@@ -47,10 +69,20 @@ class MachineController extends Controller implements HasMiddleware
     {
         $validated = $request->validate([
             'machine_name' => 'required|string|max:255',
-            'mac_address' => 'required|string|max:255',
+            'mac_address' => ['required', 'string', 'max:255', 'regex:/^([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})$/i'],
             'ip_address' => 'required|ip',
             'subnet_mask' => 'required|ip',
             'broadcast_address' => 'required|ip',
+        ], [
+            'machine_name.required' => 'The machine name is required.',
+            'mac_address.required' => 'The MAC address is required.',
+            'mac_address.regex' => 'The MAC address format is invalid (e.g. 00:1A:2B:3C:4D:5E or 00-1A-2B-3C-4D-5E).',
+            'ip_address.required' => 'The IP address is required.',
+            'ip_address.ip' => 'Please provide a valid IPv4 address.',
+            'subnet_mask.required' => 'The subnet mask is required.',
+            'subnet_mask.ip' => 'Please provide a valid subnet mask (e.g. 255.255.255.0).',
+            'broadcast_address.required' => 'The broadcast address is required.',
+            'broadcast_address.ip' => 'Please provide a valid broadcast address (e.g. 192.168.1.255).',
         ]);
 
         Machine::create($validated);
@@ -72,10 +104,20 @@ class MachineController extends Controller implements HasMiddleware
     {
         $validated = $request->validate([
             'machine_name' => 'required|string|max:255',
-            'mac_address' => 'required|string|max:255',
+            'mac_address' => ['required', 'string', 'max:255', 'regex:/^([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})$/i'],
             'ip_address' => 'required|ip',
             'subnet_mask' => 'required|ip',
             'broadcast_address' => 'required|ip',
+        ], [
+            'machine_name.required' => 'The machine name is required.',
+            'mac_address.required' => 'The MAC address is required.',
+            'mac_address.regex' => 'The MAC address format is invalid (e.g. 00:1A:2B:3C:4D:5E or 00-1A-2B-3C-4D-5E).',
+            'ip_address.required' => 'The IP address is required.',
+            'ip_address.ip' => 'Please provide a valid IPv4 address.',
+            'subnet_mask.required' => 'The subnet mask is required.',
+            'subnet_mask.ip' => 'Please provide a valid subnet mask (e.g. 255.255.255.0).',
+            'broadcast_address.required' => 'The broadcast address is required.',
+            'broadcast_address.ip' => 'Please provide a valid broadcast address (e.g. 192.168.1.255).',
         ]);
 
         $machine->update($validated);

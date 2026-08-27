@@ -152,9 +152,99 @@
             border-color: #4338ca;
         }
 
+        /* Global DataTables Controls & Responsiveness */
+        .table-responsive {
+            width: 100% !important;
+            overflow-x: auto !important;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .dataTables_wrapper .dataTables_paginate .paginate_button {
+            padding: 0 !important;
+            margin-left: 0 !important;
+            border: none !important;
+        }
+        
+        div.dataTables_wrapper div.dataTables_length select {
+            border-radius: 8px;
+            padding: 0.25rem 1.75rem 0.25rem 0.6rem;
+            border: 1px solid var(--bs-border-color);
+            background-color: var(--bs-body-bg);
+            color: var(--bs-body-color);
+            font-size: 0.875rem;
+        }
+        
+        div.dataTables_wrapper div.dataTables_filter input {
+            border-radius: 20px;
+            padding: 0.35rem 0.85rem;
+            border: 1px solid var(--bs-border-color);
+            background-color: var(--bs-body-bg);
+            color: var(--bs-body-color);
+            font-size: 0.875rem;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        div.dataTables_wrapper div.dataTables_filter input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+        }
+
+        html[data-bs-theme="dark"] div.dataTables_wrapper div.dataTables_filter input,
+        html[data-bs-theme="dark"] div.dataTables_wrapper div.dataTables_length select {
+            border-color: #334155;
+            background-color: #0f172a;
+            color: #f1f5f9;
+        }
+
         @media (max-width: 991.98px) {
+            body {
+                overflow-x: hidden;
+            }
+            .wrapper {
+                overflow-x: hidden;
+            }
             .main-content {
                 margin-left: 0 !important;
+                max-width: 100vw;
+                overflow-x: hidden;
+            }
+            .page-content {
+                padding: 1rem 0.75rem !important;
+                max-width: 100%;
+            }
+            .white-card {
+                padding: 1rem !important;
+                overflow: hidden;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            div.dataTables_wrapper div.dataTables_length {
+                text-align: left !important;
+                margin-bottom: 0.5rem;
+            }
+            div.dataTables_wrapper div.dataTables_filter {
+                text-align: left !important;
+                margin-bottom: 0.75rem;
+                display: flex !important;
+                justify-content: flex-start !important;
+                width: 100%;
+            }
+            div.dataTables_wrapper div.dataTables_filter label {
+                width: 100%;
+                display: block;
+            }
+            div.dataTables_wrapper div.dataTables_filter input {
+                width: 100% !important;
+                margin-left: 0 !important;
+            }
+            div.dataTables_wrapper div.dataTables_info,
+            div.dataTables_wrapper div.dataTables_paginate {
+                text-align: center !important;
+                justify-content: center !important;
+                display: flex;
+                margin-top: 0.5rem;
             }
         }
     </style>

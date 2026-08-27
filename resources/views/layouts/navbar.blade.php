@@ -149,44 +149,44 @@
     }
 </style>
 
-<nav class="navbar navbar-custom sticky-top d-flex justify-content-between align-items-center">
-    <div class="d-flex align-items-center h-100">
-        <button class="btn-icon d-lg-none me-3" id="openSidebar">
+<nav class="navbar navbar-custom sticky-top d-flex justify-content-between align-items-center flex-nowrap px-3">
+    <div class="d-flex align-items-center flex-nowrap overflow-hidden me-2">
+        <button class="btn-icon d-lg-none me-2" id="openSidebar" style="padding: 0.35rem;">
             <i class="bi bi-list fs-5"></i>
         </button>
         <button class="btn-icon d-none d-lg-flex me-3" id="toggleSidebarDesktop">
             <i class="bi bi-list fs-5 text-primary"></i>
         </button>
-        <h5 class="mb-0 fw-semibold" style="color: var(--bs-heading-color);">{{ $header ?? '' }}</h5>
+        <h6 class="mb-0 fw-semibold text-truncate" style="color: var(--bs-heading-color); font-size: 1rem;">{{ $header ?? '' }}</h6>
         
         @impersonating($guard = null)
-            <a href="{{ route('impersonate.leave') }}" class="btn btn-sm btn-danger ms-4 d-flex align-items-center rounded-pill">
-                <i class="bi bi-x-circle me-1"></i> Leave Impersonation
+            <a href="{{ route('impersonate.leave') }}" class="btn btn-xs btn-danger ms-2 d-none d-sm-flex align-items-center rounded-pill py-1 px-2" style="font-size: 0.75rem;">
+                <i class="bi bi-x-circle me-1"></i> Leave
             </a>
         @endImpersonating
     </div>
 
-    <div class="d-flex align-items-center h-100">
-        <button class="btn-icon rounded-circle bg-light border me-3" id="themeToggle" style="width:36px; height:36px;">
+    <div class="d-flex align-items-center flex-nowrap ms-auto">
+        <button class="btn-icon rounded-circle bg-light border me-2" id="themeToggle" style="width:34px; height:34px; flex-shrink: 0;">
             <i class="bi bi-moon"></i>
         </button>
         
-        <button class="install-btn me-3 d-flex align-items-center">
-            <i class="bi bi-download me-2"></i> Install
+        <button class="install-btn me-2 d-none d-md-flex align-items-center" style="padding: 0.35rem 0.75rem; font-size: 0.8rem;">
+            <i class="bi bi-download me-1"></i> Install
         </button>
         
-        <span class="date-text d-none d-md-block">{{ now()->format('l, F j, Y') }}</span>
+        <span class="date-text d-none d-xl-block">{{ now()->format('l, F j, Y') }}</span>
 
-        <div class="dropdown h-100 d-flex align-items-center">
-            <a href="#" class="user-profile-toggle" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
-                <div class="avatar-circle">
+        <div class="dropdown d-flex align-items-center">
+            <a href="#" class="user-profile-toggle p-1" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                <div class="avatar-circle" style="width: 34px; height: 34px; font-size: 0.85rem; margin-right: 0.25rem;">
                     {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
                 </div>
-                <div class="user-info d-none d-md-flex">
+                <div class="user-info d-none d-lg-flex me-1">
                     <span class="user-name">{{ strtoupper(Auth::user()->name) }}</span>
                     <span class="user-role">{{ Auth::user()->roles->first()->name ?? 'User' }}</span>
                 </div>
-                <i class="bi bi-caret-down-fill text-secondary" style="font-size: 10px; margin-left: 0.5rem;"></i>
+                <i class="bi bi-caret-down-fill text-secondary" style="font-size: 9px;"></i>
             </a>
             
             <ul class="dropdown-menu dropdown-menu-end dropdown-menu-custom" aria-labelledby="userDropdown">

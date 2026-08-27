@@ -6,20 +6,27 @@
     <div class="row">
         <div class="col-12">
             <div class="white-card">
-                <div class="d-flex justify-content-between align-items-center mb-4">
-                    <h5 class="mb-0 fw-bold">Permissions</h5>
-                    <div>
-                        <div class="btn-group me-2">
-                            <button type="button" class="btn btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-                                <i class="bi bi-download me-1"></i> Export
-                            </button>
-                            <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" href="{{ route('permissions.index', ['action' => 'export_csv']) }}">CSV</a></li>
-                                <li><a class="dropdown-item" href="{{ route('permissions.index', ['action' => 'export_excel']) }}">Excel</a></li>
-                                <li><a class="dropdown-item" href="{{ route('permissions.index', ['action' => 'export_pdf']) }}">PDF</a></li>
-                            </ul>
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 mb-4">
+                    <div class="w-100 w-md-auto text-center text-md-start">
+                        <h5 class="mb-0 fw-bold">Permissions</h5>
+                    </div>
+
+                    <div class="d-flex justify-content-center">
+                        <div class="btn-group shadow-sm" style="border-radius: 8px; overflow: hidden;">
+                            <a href="{{ route('permissions.index', ['action' => 'export_csv']) }}" class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center px-3" title="Export as CSV">
+                                <i class="bi bi-filetype-csv text-primary me-1 fs-6"></i> CSV
+                            </a>
+                            <a href="{{ route('permissions.index', ['action' => 'export_excel']) }}" class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center px-3" title="Export as Excel">
+                                <i class="bi bi-file-earmark-excel text-success me-1 fs-6"></i> Excel
+                            </a>
+                            <a href="{{ route('permissions.index', ['action' => 'export_pdf']) }}" class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center px-3" title="Export as PDF">
+                                <i class="bi bi-file-earmark-pdf text-danger me-1 fs-6"></i> PDF
+                            </a>
                         </div>
-                        <a href="{{ route('permissions.create') }}" class="btn btn-primary">
+                    </div>
+
+                    <div class="d-flex justify-content-center justify-content-md-end align-items-center gap-2 w-100 w-md-auto">
+                        <a href="{{ route('permissions.create') }}" class="btn btn-primary btn-sm d-inline-flex align-items-center">
                             <i class="bi bi-plus-circle me-1"></i> Add Permission
                         </a>
                     </div>
@@ -38,22 +45,20 @@
                     </div>
                 @endif
 
-                <div class="table-responsive">
-                    <table class="table table-custom table-hover w-100" id="permissionsTable">
-                        <thead>
-                            <tr>
-                                <th style="width: 40px;">
-                                    <div class="form-check">
-                                        <input class="form-check-input" type="checkbox" id="selectAll">
-                                    </div>
-                                </th>
-                                <th>ID</th>
-                                <th>Permission Name</th>
-                                <th class="text-end">Actions</th>
-                            </tr>
-                        </thead>
-                    </table>
-                </div>
+                <table class="table table-custom table-hover w-100" id="permissionsTable">
+                    <thead>
+                        <tr>
+                            <th style="width: 40px;">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="selectAll">
+                                </div>
+                            </th>
+                            <th>ID</th>
+                            <th>Permission Name</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                </table>
             </div>
         </div>
     </div>
@@ -69,7 +74,7 @@
             $('#permissionsTable').DataTable({
                 processing: true,
                 serverSide: true,
-                ajax: '{{ route('permissions.index') }}',
+                ajax: "{{ route('permissions.index') }}",
                 columns: [
                     {
                         data: null,
@@ -99,13 +104,13 @@
                         className: 'text-end',
                         render: function(data, type, row) {
                             return `
-                                <div class="btn-group btn-group-sm">
-                                    <a href="/permissions/${data}" class="btn btn-outline-info" title="View"><i class="bi bi-eye"></i></a>
-                                    <a href="/permissions/${data}/edit" class="btn btn-outline-primary" title="Edit"><i class="bi bi-pencil"></i></a>
-                                    <form action="/permissions/${data}" method="POST" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this permission?');">
+                                <div class="d-inline-flex align-items-center" style="border-radius: 10px; overflow: hidden;">
+                                    <a href="/permissions/${data}" class="btn btn-outline-info btn-sm px-2" title="View" style="border-radius: 10px 0 0 10px; border-right: none;"><i class="bi bi-eye"></i></a>
+                                    <a href="/permissions/${data}/edit" class="btn btn-outline-primary btn-sm px-2" title="Edit" style="border-radius: 0; border-right: none;"><i class="bi bi-pencil"></i></a>
+                                    <form action="/permissions/${data}" method="POST" class="d-inline m-0 p-0" onsubmit="return confirm('Are you sure you want to delete this permission?');">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="btn btn-outline-danger" title="Delete"><i class="bi bi-trash"></i></button>
+                                        <button type="submit" class="btn btn-outline-danger btn-sm px-2" title="Delete" style="border-radius: 0 10px 10px 0;"><i class="bi bi-trash"></i></button>
                                     </form>
                                 </div>
                             `;
@@ -117,9 +122,9 @@
                     search: "_INPUT_",
                     searchPlaceholder: "Search permissions..."
                 },
-                dom: "<'row mb-3'<'col-sm-12 col-md-6'l><'col-sm-12 col-md-6 d-flex justify-content-end'f>>" +
-                     "<'row'<'col-sm-12'tr>>" +
-                     "<'row mt-3'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7 d-flex justify-content-end'p>>"
+                dom: "<'row mb-3 align-items-center'<'col-12 col-md-6 mb-2 mb-md-0'l><'col-12 col-md-6 d-flex justify-content-md-end'f>>" +
+                     "<'table-responsive my-2'tr>" +
+                     "<'row mt-3 align-items-center'<'col-12 col-md-5 mb-2 mb-md-0 text-center text-md-start'i><'col-12 col-md-7 d-flex justify-content-center justify-content-md-end'p>>"
             });
 
             // Select All logic
@@ -128,23 +133,4 @@
             });
         });
     </script>
-    
-    <style>
-        .dataTables_wrapper .dataTables_paginate .paginate_button {
-            padding: 0 !important;
-            margin-left: 0 !important;
-            border: none !important;
-        }
-        div.dataTables_wrapper div.dataTables_filter input {
-            border-radius: 20px;
-            padding: 0.375rem 1rem;
-            border: 1px solid var(--bs-border-color);
-            background-color: var(--bs-body-bg);
-            color: var(--bs-body-color);
-        }
-        html[data-bs-theme="dark"] div.dataTables_wrapper div.dataTables_filter input {
-            border-color: #334155;
-            background-color: #0f172a;
-        }
-    </style>
 </x-app-layout>

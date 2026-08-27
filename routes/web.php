@@ -35,6 +35,14 @@ Route::middleware('auth')->group(function () {
         Route::get('/machines/{machine}/screenshot/latest', [App\Http\Controllers\MachineController::class, 'getLatestScreenshot'])->name('machines.screenshot.latest');
     });
 
+    // Cluster Management routes
+    Route::resource('clusters', App\Http\Controllers\ClusterController::class);
+    Route::middleware(['can:cluster_control'])->group(function () {
+        Route::post('/clusters/{cluster}/wake', [App\Http\Controllers\ClusterController::class, 'wake'])->name('clusters.wake');
+        Route::post('/clusters/{cluster}/restart', [App\Http\Controllers\ClusterController::class, 'restart'])->name('clusters.restart');
+        Route::post('/clusters/{cluster}/shutdown', [App\Http\Controllers\ClusterController::class, 'shutdown'])->name('clusters.shutdown');
+    });
+
     // Agent Service download route
     Route::get('/agent/download', [App\Http\Controllers\AgentController::class, 'download'])
         ->middleware('can:download agent')

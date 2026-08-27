@@ -27,6 +27,11 @@ class Machine extends Model
         return $this->hasMany(MachineCommand::class);
     }
 
+    public function clusters()
+    {
+        return $this->belongsToMany(Cluster::class, 'cluster_machine')->withTimestamps();
+    }
+
     public function getStatusAttribute($value)
     {
         if ($this->ip_address && filter_var($this->ip_address, FILTER_VALIDATE_IP)) {

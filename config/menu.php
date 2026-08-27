@@ -14,13 +14,21 @@ return [
         ],
         [
             'header' => 'Manage',
-            'permissions' => ['machine_viewAny'],
+            'permissions' => ['machine_viewAny', 'cluster_viewAny'],
             'items' => [
                 [
                     'title' => 'Machines',
                     'route' => 'machines.index',
                     'active' => 'machines.*',
                     'icon' => 'bi-pc-display',
+                    'permissions' => ['machine_viewAny'],
+                ],
+                [
+                    'title' => 'Clusters',
+                    'route' => 'clusters.index',
+                    'active' => 'clusters.*',
+                    'icon' => 'bi-diagram-3',
+                    'permissions' => ['cluster_viewAny'],
                 ],
             ],
         ],

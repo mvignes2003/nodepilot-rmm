@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign In - NodePilot RMM</title>
-    
+
     <!-- Bootstrap 5 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Bootstrap Icons -->
@@ -109,7 +109,7 @@
             <h3 class="fw-bold mb-1">NodePilot RMM</h3>
             <p class="text-secondary-emphasis fs-7">Enterprise System Administration</p>
         </div>
-        
+
         <!-- Form Error Alerts -->
         @if ($errors->any())
             <div class="alert alert-danger border-0 bg-danger bg-opacity-10 text-danger py-2 px-3 mb-4 rounded-3 small" role="alert">
@@ -130,22 +130,22 @@
         <!-- Login Form -->
         <form action="{{ route('login') }}" method="POST" autocomplete="off">
             @csrf
-            
+
             <!-- Email Input -->
             <div class="form-floating mb-3">
-                <input type="email" name="email" id="email" 
-                       class="form-control @error('email') is-invalid @enderror" 
-                       placeholder="name@example.com" 
-                       value="{{ old('email') }}" 
+                <input type="email" name="email" id="email"
+                       class="form-control @error('email') is-invalid @enderror"
+                       placeholder="name@example.com"
+                       value="{{ old('email') }}"
                        required autofocus autocomplete="username">
                 <label for="email"><i class="bi bi-envelope me-2"></i>Email Address</label>
             </div>
 
             <!-- Password Input -->
             <div class="form-floating mb-3">
-                <input type="password" name="password" id="password" 
-                       class="form-control" 
-                       placeholder="Password" 
+                <input type="password" name="password" id="password"
+                       class="form-control"
+                       placeholder="Password"
                        required autocomplete="current-password">
                 <label for="password"><i class="bi bi-lock me-2"></i>Password</label>
             </div>
@@ -185,7 +185,7 @@
                     <span class="fw-semibold">Sign In with Google</span>
                 </a>
             </div>
-            
+
             <div class="text-center mt-4 small text-secondary">
                 Don't have an account? <a href="{{ route('register') }}" class="text-info text-decoration-none">Register here</a>
             </div>
