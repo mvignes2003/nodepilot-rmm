@@ -39,22 +39,6 @@
         background-color: rgba(255,255,255,0.1);
     }
 
-    .install-btn {
-        background-color: #2563eb;
-        color: #ffffff;
-        border-radius: 0.375rem;
-        padding: 0.4rem 1rem;
-        font-size: 0.875rem;
-        font-weight: 600;
-        border: none;
-        transition: background-color 0.2s;
-    }
-    
-    .install-btn:hover {
-        background-color: #1d4ed8;
-        color: #ffffff;
-    }
-
     .date-text {
         color: var(--bs-secondary-color);
         font-size: 0.875rem;
@@ -149,37 +133,33 @@
     }
 </style>
 
-<nav class="navbar navbar-custom sticky-top d-flex justify-content-between align-items-center flex-nowrap px-3">
-    <div class="d-flex align-items-center flex-nowrap overflow-hidden me-2">
-        <button class="btn-icon d-lg-none me-2" id="openSidebar" style="padding: 0.35rem;">
+<nav class="navbar navbar-custom sticky-top d-flex justify-content-between align-items-center flex-nowrap px-2 px-sm-3">
+    <div class="d-flex align-items-center flex-nowrap me-2 flex-grow-1" style="min-width: 0;">
+        <button class="btn-icon d-lg-none me-2 p-1" id="openSidebar" style="flex-shrink: 0;">
             <i class="bi bi-list fs-5"></i>
         </button>
         <button class="btn-icon d-none d-lg-flex me-3" id="toggleSidebarDesktop">
             <i class="bi bi-list fs-5 text-primary"></i>
         </button>
-        <h6 class="mb-0 fw-semibold text-truncate" style="color: var(--bs-heading-color); font-size: 1rem;">{{ $header ?? '' }}</h6>
-        
-        @impersonating($guard = null)
-            <a href="{{ route('impersonate.leave') }}" class="btn btn-xs btn-danger ms-2 d-none d-sm-flex align-items-center rounded-pill py-1 px-2" style="font-size: 0.75rem;">
-                <i class="bi bi-x-circle me-1"></i> Leave
-            </a>
-        @endImpersonating
+        <h6 class="mb-0 fw-semibold" style="color: var(--bs-heading-color); font-size: 0.95rem; white-space: nowrap;">{{ $header ?? '' }}</h6>
     </div>
 
-    <div class="d-flex align-items-center flex-nowrap ms-auto">
-        <button class="btn-icon rounded-circle bg-light border me-2" id="themeToggle" style="width:34px; height:34px; flex-shrink: 0;">
+    <div class="d-flex align-items-center flex-nowrap ms-auto gap-1 gap-sm-2 flex-shrink-0">
+        <button class="btn-icon rounded-circle bg-light border" id="themeToggle" style="width:32px; height:32px; flex-shrink: 0;" title="Toggle Light/Dark Theme">
             <i class="bi bi-moon"></i>
         </button>
         
-        <button class="install-btn me-2 d-none d-md-flex align-items-center" style="padding: 0.35rem 0.75rem; font-size: 0.8rem;">
-            <i class="bi bi-download me-1"></i> Install
-        </button>
-        
-        <span class="date-text d-none d-xl-block">{{ now()->format('l, F j, Y') }}</span>
+        <span class="date-text d-none d-xl-block ms-1">{{ now()->format('l, F j, Y') }}</span>
 
-        <div class="dropdown d-flex align-items-center">
+        @impersonating($guard = null)
+            <a href="{{ route('impersonate.leave') }}" class="btn-icon rounded-circle bg-danger bg-opacity-10 border border-danger-subtle text-danger d-flex align-items-center justify-content-center" style="width:32px; height:32px; flex-shrink: 0;" title="Leave Impersonation (Return to Admin)">
+                <i class="bi bi-box-arrow-right fs-6"></i>
+            </a>
+        @endImpersonating
+
+        <div class="dropdown d-flex align-items-center ms-1">
             <a href="#" class="user-profile-toggle p-1" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
-                <div class="avatar-circle" style="width: 34px; height: 34px; font-size: 0.85rem; margin-right: 0.25rem;">
+                <div class="avatar-circle" style="width: 32px; height: 32px; font-size: 0.85rem; margin-right: 0.2rem;">
                     {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
                 </div>
                 <div class="user-info d-none d-lg-flex me-1">
@@ -190,6 +170,14 @@
             </a>
             
             <ul class="dropdown-menu dropdown-menu-end dropdown-menu-custom" aria-labelledby="userDropdown">
+                @impersonating($guard = null)
+                    <li>
+                        <a class="dropdown-item text-danger fw-semibold" href="{{ route('impersonate.leave') }}">
+                            <i class="bi bi-x-circle me-2"></i>Leave Impersonation
+                        </a>
+                    </li>
+                    <li><hr class="dropdown-divider"></li>
+                @endImpersonating
                 <li><a class="dropdown-item" href="{{ route('profile.edit') }}"><i class="bi bi-person me-2"></i>Profile Settings</a></li>
                 <li><hr class="dropdown-divider"></li>
                 <li>
@@ -209,24 +197,70 @@
     document.addEventListener('DOMContentLoaded', function() {
         const sidebar = document.getElementById('sidebar');
         const openBtn = document.getElementById('openSidebar');
-        const closeBtn = document.getElementById('closeSidebar');
+        const backdrop = document.getElementById('sidebarBackdrop');
         const toggleDesktopBtn = document.getElementById('toggleSidebarDesktop');
 
-        // Mobile sidebar open/close
-        if(openBtn) {
-            openBtn.addEventListener('click', () => {
-                sidebar.classList.add('show');
+        function openMobileSidebar() {
+            if (sidebar) sidebar.classList.add('show');
+            if (backdrop) backdrop.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileSidebar() {
+            if (sidebar) sidebar.classList.remove('show');
+            if (backdrop) backdrop.classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        // Mobile sidebar open / close toggle button
+        if (openBtn) {
+            openBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (sidebar && sidebar.classList.contains('show')) {
+                    closeMobileSidebar();
+                } else {
+                    openMobileSidebar();
+                }
             });
         }
         
-        if(closeBtn) {
-            closeBtn.addEventListener('click', () => {
-                sidebar.classList.remove('show');
+        // Close when clicking the backdrop overlay
+        if (backdrop) {
+            backdrop.addEventListener('click', () => {
+                closeMobileSidebar();
             });
         }
 
+        // Close when clicking anywhere outside the sidebar on mobile
+        document.addEventListener('click', (e) => {
+            if (window.innerWidth < 992 && sidebar && sidebar.classList.contains('show')) {
+                if (!sidebar.contains(e.target) && openBtn && !openBtn.contains(e.target)) {
+                    closeMobileSidebar();
+                }
+            }
+        });
+
+        // Close mobile sidebar when clicking a navigation menu link
+        if (sidebar) {
+            const menuLinks = sidebar.querySelectorAll('.menu-link');
+            menuLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (window.innerWidth < 992) {
+                        closeMobileSidebar();
+                    }
+                });
+            });
+        }
+
+        // Close mobile sidebar on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && window.innerWidth < 992 && sidebar && sidebar.classList.contains('show')) {
+                closeMobileSidebar();
+            }
+        });
+
         // Desktop sidebar collapse toggle
-        if(toggleDesktopBtn) {
+        if (toggleDesktopBtn) {
             toggleDesktopBtn.addEventListener('click', () => {
                 document.body.classList.toggle('sidebar-collapsed');
                 const isCollapsed = document.body.classList.contains('sidebar-collapsed');
@@ -239,7 +273,7 @@
         
         // Setup initial icon based on HTML attribute
         const currentTheme = document.documentElement.getAttribute('data-bs-theme');
-        if(currentTheme === 'dark') {
+        if (currentTheme === 'dark') {
             themeToggle.innerHTML = '<i class="bi bi-sun text-warning"></i>';
         } else {
             themeToggle.innerHTML = '<i class="bi bi-moon"></i>';
@@ -251,7 +285,7 @@
             document.documentElement.setAttribute('data-bs-theme', newTheme);
             localStorage.setItem('theme', newTheme);
             
-            if(newTheme === 'dark') {
+            if (newTheme === 'dark') {
                 themeToggle.innerHTML = '<i class="bi bi-sun text-warning"></i>';
             } else {
                 themeToggle.innerHTML = '<i class="bi bi-moon"></i>';

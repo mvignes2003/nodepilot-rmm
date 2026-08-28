@@ -66,12 +66,12 @@
                     </div>
 
                     <div class="mb-4">
-                        <label class="form-label fw-bold text-secondary mb-3">Assign Access Role <span class="text-danger">*</span></label>
+                        <label class="form-label fw-bold text-secondary mb-3">Assign Access Roles <span class="text-danger">*</span> <small class="fw-normal text-muted">(Select one or more)</small></label>
                         <div class="row g-3">
                             @foreach($roles as $role)
                                 <div class="col-md-6 col-lg-4">
                                     <label class="w-100 h-100 cursor-pointer" for="role_{{ $role->id }}">
-                                        <input class="form-check-input d-none role-radio" type="radio" name="roles[]" id="role_{{ $role->id }}" value="{{ $role->name }}" {{ in_array($role->name, old('roles', $user->roles->pluck('name')->toArray())) ? 'checked' : '' }} required>
+                                        <input class="form-check-input d-none role-checkbox" type="checkbox" name="roles[]" id="role_{{ $role->id }}" value="{{ $role->name }}" {{ in_array($role->name, old('roles', $user->roles->pluck('name')->toArray())) ? 'checked' : '' }}>
                                         <div class="card h-100 border-1 shadow-sm role-card transition-all" style="border-radius: 12px; transition: all 0.2s ease;">
                                             <div class="card-body p-3 d-flex align-items-center">
                                                 <div class="rounded-circle d-flex align-items-center justify-content-center bg-light text-primary me-3 flex-shrink-0" style="width: 40px; height: 40px;">
@@ -110,12 +110,12 @@
                         </div>
                         
                         <style>
-                            .role-radio:checked + .role-card {
+                            .role-checkbox:checked + .role-card {
                                 border-color: #0d6efd !important;
                                 background-color: #f8fbff;
                                 box-shadow: 0 4px 12px rgba(13, 110, 253, 0.15) !important;
                             }
-                            .role-radio:checked + .role-card .check-indicator {
+                            .role-checkbox:checked + .role-card .check-indicator {
                                 opacity: 1 !important;
                                 transform: scale(1) !important;
                             }

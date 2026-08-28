@@ -111,47 +111,6 @@
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
         }
 
-        /* Install Modal Styles */
-        .install-modal-icon {
-            font-size: 3rem;
-            color: #2cb6ed;
-            width: 80px;
-            height: 80px;
-            border: 3px solid #2cb6ed;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 1.5rem auto;
-        }
-        .install-modal-title {
-            font-weight: 600;
-            color: #4b5563;
-            margin-bottom: 1rem;
-        }
-        .install-modal-text {
-            color: #6b7280;
-            font-size: 1rem;
-            margin-bottom: 2rem;
-            line-height: 1.5;
-        }
-        .btn-install-ok {
-            background-color: #818cf8;
-            color: white;
-            border: 4px solid #e0e7ff;
-            border-radius: 0.375rem;
-            padding: 0.4rem 2rem;
-            font-weight: 600;
-            transition: all 0.2s;
-        }
-        .btn-install-ok:hover {
-            background-color: #6366f1;
-            color: white;
-        }
-        html[data-bs-theme="dark"] .btn-install-ok {
-            border-color: #4338ca;
-        }
-
         /* Global DataTables Controls & Responsiveness */
         .table-responsive {
             width: 100% !important;
@@ -247,6 +206,25 @@
                 margin-top: 0.5rem;
             }
         }
+
+        /* Mobile Sidebar Backdrop Overlay */
+        .sidebar-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(2px);
+            z-index: 1035;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .sidebar-backdrop.show {
+            opacity: 1;
+            visibility: visible;
+        }
     </style>
 </head>
 <body>
@@ -261,6 +239,9 @@
         }
     </script>
     <div class="wrapper">
+        <!-- Mobile Sidebar Backdrop Overlay -->
+        <div class="sidebar-backdrop d-lg-none" id="sidebarBackdrop"></div>
+
         <!-- Sidebar -->
         @include('layouts.sidebar')
 
@@ -276,25 +257,6 @@
             
             <!-- Footer -->
             @include('layouts.footer')
-        </div>
-    </div>
-
-    <!-- Install App Modal -->
-    <div class="modal fade" id="installAppModal" tabindex="-1" aria-labelledby="installAppModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered" style="max-width: 450px;">
-            <div class="modal-content border-0 shadow-lg rounded-3 text-center p-4">
-                <div class="modal-body p-2">
-                    <div class="install-modal-icon">
-                        <i class="bi bi-info-lg"></i>
-                    </div>
-                    <h3 class="install-modal-title" id="installAppModalLabel">Install App</h3>
-                    <p class="install-modal-text">
-                        Look for the <strong>install icon</strong> <i class="bi bi-download"></i> in your browser address bar,<br>
-                        or click the browser menu (&#8942;) and select <strong>"Install NodePilot"</strong>.
-                    </p>
-                    <button type="button" class="btn btn-install-ok px-4" data-bs-dismiss="modal">OK</button>
-                </div>
-            </div>
         </div>
     </div>
 
