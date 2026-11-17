@@ -152,7 +152,28 @@
                 order: [[1, 'asc']],
                 language: {
                     search: "_INPUT_",
-                    searchPlaceholder: "Search roles..."
+                    searchPlaceholder: "Search roles...",
+                    emptyTable: `
+                        <div class="text-center py-5 text-secondary">
+                            <div class="rounded-circle bg-light d-inline-flex align-items-center justify-content-center p-3 mb-3" style="width: 64px; height: 64px;">
+                                <i class="bi bi-shield-lock text-primary fs-2"></i>
+                            </div>
+                            <h6 class="fw-bold text-dark mb-1">No Roles Created Yet</h6>
+                            <p class="small text-muted mb-3" style="max-width: 320px; margin: 0 auto;">Define access controls and permissions by adding your first user role.</p>
+                            <a href="{{ route('roles.create') }}" class="btn btn-primary btn-sm px-3 rounded-pill">
+                                <i class="bi bi-plus-circle me-1"></i> Add Role
+                            </a>
+                        </div>
+                    `,
+                    zeroRecords: `
+                        <div class="text-center py-5 text-secondary">
+                            <div class="rounded-circle bg-light d-inline-flex align-items-center justify-content-center p-3 mb-3" style="width: 56px; height: 56px;">
+                                <i class="bi bi-search text-secondary fs-3"></i>
+                            </div>
+                            <h6 class="fw-bold text-dark mb-1">No Matching Roles Found</h6>
+                            <p class="small text-muted mb-0">Try searching with a different role name.</p>
+                        </div>
+                    `
                 },
                 dom: "<'row mb-3 align-items-center'<'col-12 col-md-6 mb-2 mb-md-0'l><'col-12 col-md-6 d-flex justify-content-md-end'f>>" +
                      "<'table-responsive my-2'tr>" +

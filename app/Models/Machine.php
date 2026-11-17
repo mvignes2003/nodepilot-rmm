@@ -34,13 +34,11 @@ class Machine extends Model
 
     public function getStatusAttribute($value)
     {
-        if ($this->ip_address && filter_var($this->ip_address, FILTER_VALIDATE_IP)) {
-            if ($this->pingIp($this->ip_address)) {
-                return 'online';
-            }
+        if ($this->is_agent_connected) {
+            return 'online';
         }
 
-        return 'offline';
+        return $value ?: 'offline';
     }
 
     public function getIsAgentConnectedAttribute()
@@ -52,10 +50,13 @@ class Machine extends Model
         return $this->last_heartbeat->diffInSeconds(now()) <= 20;
     }
 
-    protected function pingIp($ip)
+    public function ping()
     {
-        exec("ping -c 1 -W 1 " . escapeshellarg($ip) . " 2>&1", $output, $result);
-        return $result === 0;
+        if ($this->ip_address && filter_var($this->ip_address, FILTER_VALIDATE_IP)) {
+            exec("ping -c 1 -W 1 " . escapeshellarg($this->ip_address) . " 2>&1", $output, $result);
+            return $result === 0;
+        }
+        return false;
     }
 
     protected $casts = [

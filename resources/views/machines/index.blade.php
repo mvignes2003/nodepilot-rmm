@@ -169,7 +169,7 @@
                                         <input type="hidden" name="_token" value="${csrfToken}">
                                         <button type="submit" class="btn btn-primary btn-sm rounded-start fw-medium"><i class="bi bi-play-fill me-1"></i> Wake</button>
                                     </form>
-                                    <button type="button" class="btn btn-primary btn-sm dropdown-toggle dropdown-toggle-split rounded-end" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <button type="button" class="btn btn-primary btn-sm dropdown-toggle dropdown-toggle-split rounded-end" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false">
                                         <span class="visually-hidden">Toggle Dropdown</span>
                                     </button>
                                     <ul class="dropdown-menu dropdown-menu-end shadow-sm">
@@ -234,7 +234,28 @@
                 order: [[1, 'asc']],
                 language: {
                     search: "_INPUT_",
-                    searchPlaceholder: "Search machines..."
+                    searchPlaceholder: "Search machines...",
+                    emptyTable: `
+                        <div class="text-center py-5 text-secondary">
+                            <div class="rounded-circle bg-light d-inline-flex align-items-center justify-content-center p-3 mb-3" style="width: 64px; height: 64px;">
+                                <i class="bi bi-pc-display text-primary fs-2"></i>
+                            </div>
+                            <h6 class="fw-bold text-dark mb-1">No Machines Added Yet</h6>
+                            <p class="small text-muted mb-3" style="max-width: 320px; margin: 0 auto;">No client devices have been registered. Click Add Machine or download the agent service to get started.</p>
+                            <a href="{{ route('machines.create') }}" class="btn btn-primary btn-sm px-3 rounded-pill">
+                                <i class="bi bi-plus-circle me-1"></i> Add Machine
+                            </a>
+                        </div>
+                    `,
+                    zeroRecords: `
+                        <div class="text-center py-5 text-secondary">
+                            <div class="rounded-circle bg-light d-inline-flex align-items-center justify-content-center p-3 mb-3" style="width: 56px; height: 56px;">
+                                <i class="bi bi-search text-secondary fs-3"></i>
+                            </div>
+                            <h6 class="fw-bold text-dark mb-1">No Matching Machines Found</h6>
+                            <p class="small text-muted mb-0">Try adjusting your search terms, IP address, or MAC address.</p>
+                        </div>
+                    `
                 },
                 dom: "<'row mb-3 align-items-center'<'col-12 col-md-6 mb-2 mb-md-0'l><'col-12 col-md-6 d-flex justify-content-md-end'f>>" +
                      "<'table-responsive my-2'tr>" +

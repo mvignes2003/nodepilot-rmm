@@ -31,30 +31,41 @@
             background-color: #0f172a;
         }
 
+        html, body {
+            overflow-x: hidden;
+            max-width: 100vw;
+        }
+
         /* Layout Structure */
         .wrapper {
             display: flex;
             width: 100%;
+            min-height: 100vh;
             align-items: stretch;
+            overflow-x: hidden;
         }
 
         .main-content {
-            width: 100%;
+            flex: 1 1 0%;
+            min-width: 0;
+            width: calc(100% - 260px);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             margin-left: 260px;
-            transition: margin-left 0.3s ease;
+            transition: margin-left 0.3s ease, width 0.3s ease;
         }
         
         /* Sidebar Collapsed State */
         body.sidebar-collapsed .main-content {
             margin-left: 70px;
+            width: calc(100% - 70px);
         }
         
         .page-content {
             padding: 1.5rem;
             flex-grow: 1;
+            min-width: 0;
         }
 
         /* Reusable Card Style */
@@ -86,10 +97,11 @@
             letter-spacing: 0.5px;
             color: var(--bs-secondary-color);
             border-bottom: 2px solid var(--bs-border-color);
-            padding: 1rem;
+            padding: 0.75rem 0.65rem;
+            white-space: nowrap;
         }
         .table-custom td {
-            padding: 1rem;
+            padding: 0.75rem 0.65rem;
             vertical-align: middle;
             border-bottom: 1px solid var(--bs-border-color);
         }
@@ -112,10 +124,40 @@
         }
 
         /* Global DataTables Controls & Responsiveness */
-        .table-responsive {
-            width: 100% !important;
-            overflow-x: auto !important;
-            -webkit-overflow-scrolling: touch;
+        .white-card {
+            overflow: visible !important;
+        }
+
+        .dataTables_wrapper {
+            overflow: visible !important;
+        }
+
+        .dropdown-menu {
+            z-index: 9999 !important;
+        }
+
+        /* Desktop & Laptop: No scrollbars, full width fitting, and overflow visible */
+        @media (min-width: 992px) {
+            .table-responsive {
+                width: 100% !important;
+                overflow: visible !important;
+                overflow-x: clip !important;
+            }
+            .dataTables_wrapper .table {
+                width: 100% !important;
+                margin-bottom: 0 !important;
+            }
+        }
+
+        /* Mobile / Tablets: Smooth horizontal touch scroll + clearance for dropdowns */
+        @media (max-width: 991.98px) {
+            .table-responsive {
+                width: 100% !important;
+                overflow-x: auto !important;
+                -webkit-overflow-scrolling: touch;
+                min-height: 220px !important;
+                padding-bottom: 30px;
+            }
         }
         
         .dataTables_wrapper .dataTables_paginate .paginate_button {
@@ -145,6 +187,31 @@
         }
 
         div.dataTables_wrapper div.dataTables_filter input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+        }
+
+        div.dataTables_wrapper div.dataTables_processing {
+            background: var(--bs-body-bg) !important;
+            border: 1px solid var(--bs-border-color) !important;
+            border-radius: 12px !important;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1) !important;
+            color: var(--bs-body-color) !important;
+            font-weight: 600 !important;
+            font-size: 0.9rem !important;
+            padding: 1rem 2rem !important;
+            z-index: 1050 !important;
+        }
+
+        /* Standardized Form Input Controls Across All Modules */
+        .form-control, .form-select {
+            border-radius: 8px;
+            padding: 0.55rem 0.85rem;
+            font-size: 0.9rem;
+            border: 1px solid var(--bs-border-color);
+        }
+
+        .form-control:focus, .form-select:focus {
             border-color: #3b82f6;
             box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
         }

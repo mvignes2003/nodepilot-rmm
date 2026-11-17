@@ -3,15 +3,15 @@
         User Details
     </x-slot>
 
-    <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="d-flex align-items-center mb-4">
-                <div class="bg-white px-3 py-2 rounded-pill shadow-sm d-inline-flex align-items-center" style="font-size: 0.85rem; font-weight: 600; color: #475569;">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex align-items-center mb-3">
+                <div class="bg-body border px-3 py-2 rounded-pill shadow-sm d-inline-flex align-items-center text-truncate" style="font-size: 0.85rem; font-weight: 600; color: #475569;">
                     <i class="bi bi-house-door-fill text-primary me-2"></i>
                     <i class="bi bi-chevron-right text-secondary mx-2" style="font-size: 10px;"></i>
-                    <a href="{{ route('users.index') }}" class="text-decoration-none text-secondary">Users Management</a>
+                    <a href="{{ route('users.index') }}" class="text-decoration-none text-secondary">Users</a>
                     <i class="bi bi-chevron-right text-secondary mx-2" style="font-size: 10px;"></i>
-                    View
+                    <span class="text-primary">{{ $user->name }}</span>
                 </div>
             </div>
 
@@ -52,25 +52,25 @@
                     <div class="col-md-3 fw-bold text-muted">Assigned Roles</div>
                     <div class="col-md-9">
                         @if($user->roles->count() > 0)
-                            @foreach($user->roles as $role)
-                                <span class="badge {{ $role->name === 'Super Admin' ? 'bg-danger' : 'bg-primary' }} rounded-pill px-3 py-2 me-1">{{ $role->name }}</span>
-                            @endforeach
+                        @foreach($user->roles as $role)
+                        <span class="badge {{ $role->name === 'Super Admin' ? 'bg-danger' : 'bg-primary' }} rounded-pill px-3 py-2 me-1">{{ $role->name }}</span>
+                        @endforeach
                         @else
-                            <span class="text-muted">No roles assigned</span>
+                        <span class="text-muted">No roles assigned</span>
                         @endif
                     </div>
                 </div>
-                
+
                 <div class="row mb-4">
                     <div class="col-md-3 fw-bold text-muted">Direct Permissions</div>
                     <div class="col-md-9">
                         @php $directPerms = $user->getDirectPermissions(); @endphp
                         @if($directPerms->count() > 0)
-                            @foreach($directPerms as $perm)
-                                <span class="badge bg-secondary rounded-pill px-2 py-1 me-1 mb-1">{{ $perm->name }}</span>
-                            @endforeach
+                        @foreach($directPerms as $perm)
+                        <span class="badge bg-secondary rounded-pill px-2 py-1 me-1 mb-1">{{ $perm->name }}</span>
+                        @endforeach
                         @else
-                            <span class="text-muted">No direct permissions</span>
+                        <span class="text-muted">No direct permissions</span>
                         @endif
                     </div>
                 </div>

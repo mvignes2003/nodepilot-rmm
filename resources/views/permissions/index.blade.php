@@ -5,6 +5,16 @@
 
     <div class="row">
         <div class="col-12">
+            <div class="d-flex align-items-center mb-3">
+                <div class="bg-body border px-3 py-2 rounded-pill shadow-sm d-inline-flex align-items-center text-truncate" style="font-size: 0.85rem; font-weight: 600; color: #475569;">
+                    <i class="bi bi-house-door-fill text-primary me-2"></i>
+                    <i class="bi bi-chevron-right text-secondary mx-2" style="font-size: 10px;"></i>
+                    <a href="{{ route('roles.index') }}" class="text-decoration-none text-secondary">Roles</a>
+                    <i class="bi bi-chevron-right text-secondary mx-2" style="font-size: 10px;"></i>
+                    <span class="text-primary">Permissions</span>
+                </div>
+            </div>
+
             <div class="white-card">
                 <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 mb-4">
                     <div class="w-100 w-md-auto text-center text-md-start">
@@ -120,7 +130,28 @@
                 order: [[1, 'asc']],
                 language: {
                     search: "_INPUT_",
-                    searchPlaceholder: "Search permissions..."
+                    searchPlaceholder: "Search permissions...",
+                    emptyTable: `
+                        <div class="text-center py-5 text-secondary">
+                            <div class="rounded-circle bg-light d-inline-flex align-items-center justify-content-center p-3 mb-3" style="width: 64px; height: 64px;">
+                                <i class="bi bi-key text-primary fs-2"></i>
+                            </div>
+                            <h6 class="fw-bold text-dark mb-1">No Permissions Found</h6>
+                            <p class="small text-muted mb-3" style="max-width: 320px; margin: 0 auto;">Granular system capabilities and access rules will appear here.</p>
+                            <a href="{{ route('permissions.create') }}" class="btn btn-primary btn-sm px-3 rounded-pill">
+                                <i class="bi bi-plus-circle me-1"></i> Add Permission
+                            </a>
+                        </div>
+                    `,
+                    zeroRecords: `
+                        <div class="text-center py-5 text-secondary">
+                            <div class="rounded-circle bg-light d-inline-flex align-items-center justify-content-center p-3 mb-3" style="width: 56px; height: 56px;">
+                                <i class="bi bi-search text-secondary fs-3"></i>
+                            </div>
+                            <h6 class="fw-bold text-dark mb-1">No Matching Permissions Found</h6>
+                            <p class="small text-muted mb-0">Try searching with a different permission keyword.</p>
+                        </div>
+                    `
                 },
                 dom: "<'row mb-3 align-items-center'<'col-12 col-md-6 mb-2 mb-md-0'l><'col-12 col-md-6 d-flex justify-content-md-end'f>>" +
                      "<'table-responsive my-2'tr>" +

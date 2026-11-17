@@ -134,15 +134,15 @@
                                         </div>
                                     </td>
                                     <td>
-                                        <div class="d-flex align-items-center gap-3 small">
-                                            <span class="text-success fw-medium">
+                                        <div class="d-flex flex-wrap align-items-center gap-1 small">
+                                            <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1">
                                                 ● {{ $cluster->online_machines_count }} Online
                                             </span>
-                                            <span class="text-danger fw-medium">
+                                            <span class="badge bg-danger-subtle text-danger border border-danger-subtle px-2 py-1">
                                                 ● {{ $cluster->offline_machines_count }} Offline
                                             </span>
-                                            <span class="{{ $cluster->connected_agents_count > 0 ? 'text-info' : 'text-secondary' }}" title="Active Agent Connections">
-                                                <i class="bi bi-broadcast me-1"></i> {{ $cluster->connected_agents_count }} Agent Connected
+                                            <span class="badge {{ $cluster->connected_agents_count > 0 ? 'bg-info-subtle text-info border border-info-subtle' : 'bg-light text-muted border' }} px-2 py-1" title="Connected Agents">
+                                                <i class="bi bi-broadcast me-1"></i>{{ $cluster->connected_agents_count }} Agent
                                             </span>
                                         </div>
                                     </td>
@@ -155,7 +155,7 @@
                                                         <i class="bi bi-play-fill me-1"></i> Start Group
                                                     </button>
                                                 </form>
-                                                <button type="button" class="btn btn-primary btn-sm dropdown-toggle dropdown-toggle-split rounded-end" data-bs-toggle="dropdown" data-bs-popper-config='{"modifiers":[{"name":"flip","enabled":false}]}' aria-expanded="false">
+                                                <button type="button" class="btn btn-primary btn-sm dropdown-toggle dropdown-toggle-split rounded-end" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false">
                                                     <span class="visually-hidden">Toggle Dropdown</span>
                                                 </button>
                                                 <ul class="dropdown-menu dropdown-menu-end shadow-sm">
@@ -183,13 +183,11 @@
                                     </td>
                                     <td class="text-end">
                                         <div class="d-inline-flex align-items-center" style="border-radius: 10px; overflow: hidden;">
-                                            <button type="button" class="btn btn-outline-info btn-sm px-2 view-cluster-machines-btn"
-                                                data-name="{{ $cluster->name }}"
-                                                data-machines="{{ json_encode($cluster->machines) }}"
-                                                title="View Machines"
+                                            <a href="{{ route('clusters.show', $cluster->id) }}" class="btn btn-outline-info btn-sm px-2"
+                                                title="View Cluster Details"
                                                 style="border-radius: 10px 0 0 10px; border-right: none;">
                                                 <i class="bi bi-eye"></i>
-                                            </button>
+                                            </a>
                                             @can('cluster_edit')
                                                 @php $hasDelete = auth()->user()->can('cluster_delete'); @endphp
                                                 <a href="{{ route('clusters.edit', $cluster->id) }}" class="btn btn-outline-primary btn-sm px-2" title="Edit" style="{{ $hasDelete ? 'border-radius: 0; border-right: none;' : 'border-radius: 0 10px 10px 0;' }}">
@@ -271,7 +269,30 @@
                 order: [[1, 'asc']],
                 language: {
                     search: "_INPUT_",
-                    searchPlaceholder: "Search clusters..."
+                    searchPlaceholder: "Search clusters...",
+                    emptyTable: `
+                        <div class="text-center py-5 text-secondary">
+                            <div class="rounded-circle bg-light d-inline-flex align-items-center justify-content-center p-3 mb-3" style="width: 64px; height: 64px;">
+                                <i class="bi bi-diagram-3 text-primary fs-2"></i>
+                            </div>
+                            <h6 class="fw-bold text-dark mb-1">No Clusters Created Yet</h6>
+                            <p class="small text-muted mb-3" style="max-width: 320px; margin: 0 auto;">Group and manage machines together by creating your first cluster group.</p>
+                            @can('cluster_create')
+                                <a href="{{ route('clusters.create') }}" class="btn btn-primary btn-sm px-3 rounded-pill">
+                                    <i class="bi bi-plus-circle me-1"></i> Create Cluster
+                                </a>
+                            @endcan
+                        </div>
+                    `,
+                    zeroRecords: `
+                        <div class="text-center py-5 text-secondary">
+                            <div class="rounded-circle bg-light d-inline-flex align-items-center justify-content-center p-3 mb-3" style="width: 56px; height: 56px;">
+                                <i class="bi bi-search text-secondary fs-3"></i>
+                            </div>
+                            <h6 class="fw-bold text-dark mb-1">No Matching Clusters Found</h6>
+                            <p class="small text-muted mb-0">Try searching with a different cluster name or description.</p>
+                        </div>
+                    `
                 },
                 dom: "<'row mb-3 align-items-center'<'col-12 col-md-6 mb-2 mb-md-0'l><'col-12 col-md-6 d-flex justify-content-md-end'f>>" +
                      "<'table-responsive my-2'tr>" +

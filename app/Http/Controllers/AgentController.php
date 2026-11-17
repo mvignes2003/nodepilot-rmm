@@ -28,14 +28,14 @@ class AgentController extends Controller
                     // Standard Linux environment
                     $serverIp = trim(shell_exec("hostname -I | awk '{print $1}'") ?? '');
                 }
-                
+
                 if ($serverIp) {
                     $port = request()->getPort();
                     $serverUrl = "http://{$serverIp}:{$port}";
                 }
             }
         }
-        
+
         $configData = json_encode([
             'BackendUrl' => $serverUrl,
             'AgentSharedKey' => $registrationToken,
@@ -82,8 +82,10 @@ if (-not \$macAddress) {
 while (\$true) {
     try {
         \$headers = @{
-            "Authorization" = "Bearer \$ApiToken"
-            "Accept"        = "application/json"
+            "Authorization"              = "Bearer \$ApiToken"
+            "Accept"                     = "application/json"
+            "ngrok-skip-browser-warning" = "69420"
+            "User-Agent"                 = "NodePilot-Agent/1.0"
         }
 
         if (-not \$registered) {
@@ -211,8 +213,9 @@ try {
 }
 
 Write-Host "Starting Agent Service..."
-Start-ScheduledTask -TaskName 'NodePilotAgent'
-Write-Host "Agent installed and started successfully!"
+Start-ScheduledTask -TaskName 'NodePilotAgent' -ErrorAction SilentlyContinue
+Start-Process -FilePath "powershell.exe" -ArgumentList "-ExecutionPolicy Bypass -WindowStyle Hidden -File `"\$ScriptPath`"" -WindowStyle Hidden
+Write-Host "Agent installed and running in background successfully!"
 PS1;
 
         $installBat = <<<BATCH
@@ -256,7 +259,7 @@ BATCH;
 
         $zipPath = storage_path('app/client-service-' . time() . '.zip');
         $zip = new ZipArchive();
-        
+
         if ($zip->open($zipPath, ZipArchive::CREATE | ZipArchive::OVERWRITE) === TRUE) {
             $zip->addFromString('config.json', $configData);
             $zip->addFromString('agent.ps1', $ps1Script);

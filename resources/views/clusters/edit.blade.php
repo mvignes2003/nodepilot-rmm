@@ -3,14 +3,13 @@
         Edit Cluster
     </x-slot>
 
-    <div class="row justify-content-center">
-        <div class="col-md-9 col-lg-8">
-            <!-- Breadcrumbs -->
-            <div class="d-flex align-items-center mb-4">
-                <div class="bg-white px-3 py-2 rounded-pill shadow-sm d-inline-flex align-items-center" style="font-size: 0.85rem; font-weight: 600; color: #475569;">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex align-items-center mb-3">
+                <div class="bg-body border px-3 py-2 rounded-pill shadow-sm d-inline-flex align-items-center text-truncate" style="font-size: 0.85rem; font-weight: 600; color: #475569;">
                     <i class="bi bi-house-door-fill text-primary me-2"></i>
                     <i class="bi bi-chevron-right text-secondary mx-2" style="font-size: 10px;"></i>
-                    <a href="{{ route('clusters.index') }}" class="text-decoration-none text-secondary">Cluster Management</a>
+                    <a href="{{ route('clusters.index') }}" class="text-decoration-none text-secondary">Clusters</a>
                     <i class="bi bi-chevron-right text-secondary mx-2" style="font-size: 10px;"></i>
                     <span class="text-primary">Edit</span>
                 </div>
